@@ -11,7 +11,9 @@ export function getStorageProvider(): StorageProvider {
   if (selection === "local") provider = new LocalStorageProvider();
   else if (selection === "vercel-blob") {
     if (!process.env.BLOB_READ_WRITE_TOKEN) {
-      throw new StorageConfigurationError("STORAGE_PROVIDER=vercel-blob seçili, ancak BLOB_READ_WRITE_TOKEN tanımlı değil.");
+      throw new StorageConfigurationError(
+        "Vercel Blob store bağlı değil veya BLOB_READ_WRITE_TOKEN eksik. Vercel Project Settings → Storage bölümünden Blob store’u bağlayın, Environment Variables’a BLOB_READ_WRITE_TOKEN ekleyin ve ardından yeniden deploy edin.",
+      );
     }
     if (!process.env.CLOUD_DESK_NAMESPACE_SECRET || process.env.CLOUD_DESK_NAMESPACE_SECRET.length < 32) {
       throw new StorageConfigurationError("STORAGE_PROVIDER=vercel-blob seçili, ancak en az 32 karakterli CLOUD_DESK_NAMESPACE_SECRET tanımlı değil.");

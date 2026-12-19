@@ -33,6 +33,8 @@ Varsayılan olarak yalnızca `CLOUD2026` masaüstü kodu kabul edilir. Başka bi
 
 Vercel projesinde private erişimi destekleyen Blob store oluşturun ve `BLOB_READ_WRITE_TOKEN` ile en az 32 karakter uzunluğunda kararlı, rastgele `CLOUD_DESK_NAMESPACE_SECRET` değerlerini Vercel Project Settings → Environment Variables bölümüne ekleyin. `STORAGE_PROVIDER=vercel-blob` olarak ayarlayın. Namespace secret değerini değiştirmek mevcut masaüstü Blob yollarını erişilemez yapar. Gizli değerleri `.env.local` dışında veya istemci kodunda bulundurmayın.
 
+Vercel değişkenleri ekledikten sonra yalnızca kaydetmek yeterli değildir: aynı production/preview ortamlarında değişikliklerin görünmesi için **Deployments → ... → Redeploy** işlemini uygulayın. `BLOB_READ_WRITE_TOKEN` bir yerel `.env.local` dosyasıyla Vercel’e otomatik aktarılmaz.
+
 ## Vercel yayını
 
 1. Projeyi kendi GitHub deponuza ekleyip Vercel'de **Add New → Project** ile içe aktarın (bu proje hesabınıza bağlanmaz veya sizin yerinize deploy yapmaz).
