@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { ZodError } from "zod";
 import { PathValidationError } from "@/lib/filesystem/paths";
-import { StorageNotFoundError } from "@/lib/storage/types";
+import { StorageConfigurationError, StorageNotFoundError } from "@/lib/storage/types";
 
 export class ApiError extends Error {
   constructor(
@@ -21,6 +21,10 @@ export function errorResponse(error: unknown): NextResponse {
   }
   if (error instanceof StorageNotFoundError) {
     return NextResponse.json({ error: error.message || "İstenen dosya veya klasör bulunamadı." }, { status: 404 });
+  }
+  if (error instanceof StorageConfigurationError) {
+    console.error("Cloud Desk storage configuration error", error);
+    return NextResponse.json({ error: error.message }, { status: 503 });
   }
   if (error && typeof error === "object" && "code" in error) {
     const code = String(error.code);

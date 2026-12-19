@@ -20,6 +20,10 @@ export const desktopCodeSchema = z
   .regex(/^[A-Za-z0-9]{3,20}$/, "Kod 3-20 karakter uzunluğunda harf veya rakam içermelidir.")
   .transform((value) => value.toUpperCase());
 
+export function isAllowedDesktopCode(code: string): boolean {
+  return code === (process.env.CLOUD_DESK_ALLOWED_CODE || "CLOUD2026").trim().toUpperCase();
+}
+
 export const desktopPathSchema = z.string().min(1).max(240);
 export const settingsSchema = z.object({
   theme: z.enum(["dark", "light"]).default("dark"),

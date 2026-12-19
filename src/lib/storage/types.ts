@@ -1,6 +1,7 @@
 import type { CloudEntry, DesktopSettings } from "@/types";
 
 export class StorageNotFoundError extends Error {}
+export class StorageConfigurationError extends Error {}
 
 export interface StorageProvider {
   initialize(desktopCode: string): Promise<void>;

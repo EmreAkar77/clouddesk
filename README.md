@@ -27,6 +27,8 @@ Her masaüstü kodu kendi alanına ayrılır. Blob nesne yolları masaüstü kod
 
 Masaüstü kodu 3–20 ASCII harf/rakamdan oluşur ve bağlantı sonrası `HttpOnly`, `SameSite=Strict` çerezinde tutulur. Bu sistem bir üyelik veya güçlü kimlik doğrulama sistemi değildir: kodu bilen herkes o masaüstüne erişebilir. Kodları tahmin edilmesi güç seçin. Vercel Blob nesneleri private erişimle saklanır ve sunucu tarafında Blob SDK ile okunur. HTTPS dağıtımında oturum çerezi `Secure` olur. Vercel Blob token'ı yalnızca sunucu ortamında okunur.
 
+Varsayılan olarak yalnızca `CLOUD2026` masaüstü kodu kabul edilir. Başka bir koda izin vermek için Vercel environment variables bölümünde `CLOUD_DESK_ALLOWED_CODE` değerini güncelleyin.
+
 ## Vercel Blob kurulumu
 
 Vercel projesinde private erişimi destekleyen Blob store oluşturun ve `BLOB_READ_WRITE_TOKEN` ile en az 32 karakter uzunluğunda kararlı, rastgele `CLOUD_DESK_NAMESPACE_SECRET` değerlerini Vercel Project Settings → Environment Variables bölümüne ekleyin. `STORAGE_PROVIDER=vercel-blob` olarak ayarlayın. Namespace secret değerini değiştirmek mevcut masaüstü Blob yollarını erişilemez yapar. Gizli değerleri `.env.local` dışında veya istemci kodunda bulundurmayın.

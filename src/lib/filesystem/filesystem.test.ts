@@ -4,7 +4,7 @@ import os from "node:os";
 import path from "node:path";
 import { LocalStorageProvider } from "@/lib/storage/local-provider";
 import { getUploadQuotaError } from "./quota";
-import { desktopCodeSchema, normalizePath, validateUploadFile } from "./paths";
+import { desktopCodeSchema, isAllowedDesktopCode, normalizePath, validateUploadFile } from "./paths";
 
 let dataRoot = "";
 let storage: LocalStorageProvider;
@@ -58,6 +58,11 @@ describe("desktop file storage", () => {
 });
 
 describe("filesystem validation", () => {
+  it("allows only the configured demo desktop code", () => {
+    expect(isAllowedDesktopCode("CLOUD2026")).toBe(true);
+    expect(isAllowedDesktopCode("AUDIT2026")).toBe(false);
+  });
+
   it("rejects traversal and normalizes desktop codes", () => {
     expect(desktopCodeSchema.parse("cloud2026")).toBe("CLOUD2026");
     expect(desktopCodeSchema.safeParse("bad-code").success).toBe(false);
